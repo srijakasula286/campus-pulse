@@ -79,13 +79,12 @@ function App() {
     return matchesCategory && matchesSearch;
   });
 
-   if (showLogin) {
+if (showLogin) {
   return <Login />;
 }
 
 return (
-  <div className="app">
-
+  <div>
     <nav className="navbar">
       <div className="logo">
         🏫 CampusHub
@@ -99,12 +98,9 @@ return (
         <a href="#">General</a>
       </div>
 
-      <button
-  className="login-button"
-  onClick={() => setShowLogin(true)}
->
-  Login
-</button>
+      <button className="login-button">
+        Login
+      </button>
     </nav>
 
     <header className="header">
