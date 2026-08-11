@@ -2,8 +2,8 @@
 import { useState } from "react";
 import "./App.css";
 
-import Login from "./Login.jsx";
-import Signup from "./Signup.jsx";
+import Login from "./login.jsx";
+import Signup from "./signup.jsx";
 import Student from "./Student.jsx";
 import Faculty from "./Faculty.jsx";
 
