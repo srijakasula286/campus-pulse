@@ -1,34 +1,49 @@
 import { useState } from "react";
-import "./Signup.css";
 
-function Signup() {
+function Signup({ onBack, onLogin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
-  function handleSignup(e) {
+  const handleSignup = (e) => {
     e.preventDefault();
 
-    if (!name || !email || !password) {
-      alert("Please fill all fields");
+    if (!name || !email || !password || !confirmPassword) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match.");
       return;
     }
 
     alert("Account created successfully!");
-  }
+
+    onLogin();
+  };
 
   return (
     <div className="signup-page">
-      <div className="signup-card">
+      <div className="signup-container">
 
-        <div className="signup-icon">🎓</div>
+        <button className="back-button" onClick={onBack}>
+          ← Back to Home
+        </button>
 
-        <h1>Create Account</h1>
-        <p>Join CampusHub</p>
+        <h1>Campus Pulse</h1>
+
+        <h2>Create an Account</h2>
+
+        <p>
+          Sign up to stay updated with campus notifications.
+        </p>
 
         <form onSubmit={handleSignup}>
 
-          <label>Full Name</label>
+          <label>Name</label>
+
           <input
             type="text"
             placeholder="Enter your name"
@@ -37,14 +52,16 @@ function Signup() {
           />
 
           <label>Email</label>
+
           <input
             type="email"
-            placeholder="Enter your college email"
+            placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
 
           <label>Password</label>
+
           <input
             type="password"
             placeholder="Create a password"
@@ -52,14 +69,34 @@ function Signup() {
             onChange={(e) => setPassword(e.target.value)}
           />
 
-          <button type="submit">
-            Create Account
+          <label>Confirm Password</label>
+
+          <input
+            type="password"
+            placeholder="Confirm your password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+
+          <button
+            type="submit"
+            className="signup-submit"
+          >
+            Sign Up
           </button>
 
         </form>
 
         <p className="login-text">
-          Already have an account? <span>Login</span>
+          Already have an account?
+
+          <button
+            type="button"
+            className="login-link"
+            onClick={onLogin}
+          >
+            Login
+          </button>
         </p>
 
       </div>
